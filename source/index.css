@@ -1,0 +1,362 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  /* 1. 纯白液态玻璃 (Pure White Liquid Glass — Default) */
+  :root,
+  [data-theme="daylight"] {
+    color-scheme: light;
+    --bg-base: #f3f4f7;
+    --bg-mesh:
+      radial-gradient(ellipse 60% 42% at 12% -6%, rgba(186, 230, 253, 0.34), transparent 62%),
+      radial-gradient(ellipse 56% 40% at 88% -6%, rgba(254, 215, 170, 0.28), transparent 60%),
+      radial-gradient(ellipse 50% 42% at 50% 100%, rgba(224, 231, 255, 0.32), transparent 64%);
+    --surface-glass: linear-gradient(155deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.72) 100%);
+    --surface-pill: rgba(255, 255, 255, 0.82);
+    --surface-subtle: rgba(255, 255, 255, 0.62);
+    --border-glass: rgba(255, 255, 255, 0.94);
+    --shadow-glass:
+      0 1px 0 0 rgba(255, 255, 255, 0.98) inset,
+      0 12px 32px -12px rgba(15, 23, 42, 0.08),
+      0 2px 6px -1px rgba(15, 23, 42, 0.035);
+    --shadow-glass-hover:
+      0 1px 0 0 rgba(255, 255, 255, 1) inset,
+      0 20px 42px -14px rgba(15, 23, 42, 0.13),
+      0 4px 10px -2px rgba(15, 23, 42, 0.05);
+    --shadow-pill:
+      0 1px 0 0 rgba(255, 255, 255, 0.96) inset,
+      0 12px 30px -10px rgba(15, 23, 42, 0.11),
+      0 2px 8px -2px rgba(15, 23, 42, 0.04);
+    --ink-1: #0f172a;
+    --ink-2: #475569;
+    --ink-3: #64748b;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Inter", sans-serif;
+  }
+
+  /* 2. 浅粉微紫 (Blush Pink Dominant + Soft Lilac Whisper + Champagne/Mint Accents) */
+  [data-theme="blush"] {
+    color-scheme: light;
+    --bg-base: #fdf7fa;
+    /* Pink (~58%) clearly leads; Soft Lilac (~20%) gently complements without overpowering pink; Champagne Peach & Pearl Mint (~22%) add sparkle */
+    --bg-mesh:
+      radial-gradient(ellipse 68% 52% at 14% -6%, rgba(251, 182, 206, 0.56), transparent 64%),
+      radial-gradient(ellipse 56% 44% at 62% 8%, rgba(253, 212, 228, 0.48), transparent 62%),
+      radial-gradient(ellipse 46% 38% at 92% 4%, rgba(221, 214, 254, 0.36), transparent 58%),
+      radial-gradient(ellipse 52% 42% at 8% 96%, rgba(254, 215, 170, 0.34), transparent 60%),
+      radial-gradient(ellipse 48% 38% at 86% 96%, rgba(167, 243, 208, 0.24), transparent 58%);
+    --surface-glass: linear-gradient(155deg, rgba(255, 252, 254, 0.88) 0%, rgba(255, 245, 250, 0.72) 100%);
+    --surface-pill: rgba(255, 250, 253, 0.84);
+    --surface-subtle: rgba(255, 247, 251, 0.66);
+    --border-glass: rgba(255, 255, 255, 0.95);
+    --shadow-glass:
+      0 1px 0 0 rgba(255, 255, 255, 0.98) inset,
+      0 14px 36px -14px rgba(219, 39, 119, 0.11),
+      0 2px 6px -1px rgba(190, 24, 93, 0.04);
+    --shadow-glass-hover:
+      0 1px 0 0 rgba(255, 255, 255, 1) inset,
+      0 22px 44px -14px rgba(236, 72, 153, 0.18),
+      0 4px 12px -2px rgba(190, 24, 93, 0.06);
+    --shadow-pill:
+      0 1px 0 0 rgba(255, 255, 255, 0.96) inset,
+      0 12px 32px -10px rgba(219, 39, 119, 0.12),
+      0 2px 8px -2px rgba(190, 24, 93, 0.05);
+    --ink-1: #1f1420;
+    --ink-2: #5b4558;
+    --ink-3: #83697e;
+  }
+
+  /* 3. 蔚蓝晴空 (Glacier Sky Daylight) */
+  [data-theme="sky"] {
+    color-scheme: light;
+    --bg-base: #eef5fc;
+    --bg-mesh:
+      radial-gradient(ellipse 72% 55% at 14% -8%, rgba(56, 189, 248, 0.34), transparent 62%),
+      radial-gradient(ellipse 60% 48% at 88% -4%, rgba(129, 140, 248, 0.28), transparent 60%),
+      radial-gradient(ellipse 55% 45% at 50% 98%, rgba(45, 212, 191, 0.26), transparent 62%);
+    --surface-glass: linear-gradient(155deg, rgba(255, 255, 255, 0.88) 0%, rgba(244, 250, 255, 0.72) 100%);
+    --surface-pill: rgba(255, 255, 255, 0.82);
+    --surface-subtle: rgba(255, 255, 255, 0.6);
+    --border-glass: rgba(255, 255, 255, 0.95);
+    --shadow-glass:
+      0 1px 0 0 rgba(255, 255, 255, 0.98) inset,
+      0 14px 36px -14px rgba(14, 116, 144, 0.1),
+      0 2px 6px -1px rgba(15, 23, 42, 0.04);
+    --shadow-glass-hover:
+      0 1px 0 0 rgba(255, 255, 255, 1) inset,
+      0 22px 44px -16px rgba(14, 165, 233, 0.2),
+      0 4px 12px -2px rgba(15, 23, 42, 0.06);
+    --shadow-pill:
+      0 1px 0 0 rgba(255, 255, 255, 0.96) inset,
+      0 12px 32px -10px rgba(14, 116, 144, 0.13),
+      0 2px 8px -2px rgba(15, 23, 42, 0.05);
+    --ink-1: #0c192c;
+    --ink-2: #41556f;
+    --ink-3: #64748b;
+  }
+
+  /* 4. 极光暗夜 (Obsidian Night) */
+  [data-theme="obsidian"] {
+    color-scheme: dark;
+    --bg-base: #060810;
+    --bg-mesh:
+      radial-gradient(ellipse 68% 48% at 14% -8%, rgba(56, 189, 248, 0.18), transparent 60%),
+      radial-gradient(ellipse 60% 45% at 88% -6%, rgba(236, 72, 153, 0.16), transparent 58%),
+      radial-gradient(ellipse 50% 42% at 50% 106%, rgba(16, 185, 129, 0.12), transparent 60%);
+    --surface-glass: linear-gradient(155deg, rgba(24, 28, 42, 0.78) 0%, rgba(13, 16, 26, 0.84) 100%);
+    --surface-pill: rgba(18, 22, 34, 0.8);
+    --surface-subtle: rgba(255, 255, 255, 0.045);
+    --border-glass: rgba(255, 255, 255, 0.12);
+    --shadow-glass:
+      0 1px 0 0 rgba(255, 255, 255, 0.08) inset,
+      0 18px 42px -18px rgba(0, 0, 0, 0.75);
+    --shadow-glass-hover:
+      0 1px 0 0 rgba(255, 255, 255, 0.15) inset,
+      0 24px 48px -18px rgba(56, 189, 248, 0.22);
+    --shadow-pill:
+      0 1px 0 0 rgba(255, 255, 255, 0.1) inset,
+      0 16px 36px -12px rgba(0, 0, 0, 0.72);
+    --ink-1: #f8fafc;
+    --ink-2: #cbd5e1;
+    --ink-3: #94a3b8;
+  }
+
+  code, pre, .font-mono {
+    font-family: "JetBrains Mono", "SF Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+}
+
+html,
+body {
+  background-color: var(--bg-base) !important;
+  background-image: var(--bg-mesh) !important;
+  background-attachment: fixed;
+  color: var(--ink-1);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.35s ease, color 0.25s ease;
+}
+
+/* ===== Apple Liquid Glass Surfaces ===== */
+.glass-card,
+.liquid-glass {
+  background: var(--surface-glass);
+  border: 1px solid var(--border-glass);
+  box-shadow: var(--shadow-glass);
+  backdrop-filter: blur(28px) saturate(185%);
+  -webkit-backdrop-filter: blur(28px) saturate(185%);
+}
+
+.glass-card-hover {
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.24s ease;
+}
+.glass-card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-glass-hover);
+}
+
+.liquid-pill {
+  background: var(--surface-pill);
+  border: 1px solid var(--border-glass);
+  box-shadow: var(--shadow-pill);
+  backdrop-filter: blur(32px) saturate(200%);
+  -webkit-backdrop-filter: blur(32px) saturate(200%);
+}
+
+.squircle {
+  border-radius: 15px;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.6),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.12);
+}
+
+.bento-tile {
+  background: var(--surface-glass);
+  border: 1px solid var(--border-glass);
+  box-shadow: var(--shadow-glass);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.24s ease;
+}
+.bento-tile:hover {
+  transform: translateY(-3px) scale(1.008);
+  box-shadow: var(--shadow-glass-hover);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.24);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.44);
+}
+
+/* ===== Markdown Prose ===== */
+.md-prose {
+  font-size: 0.92rem;
+  line-height: 1.72;
+  color: var(--ink-1);
+  word-break: break-word;
+}
+.md-prose h1, .md-prose h2, .md-prose h3 {
+  color: var(--ink-1);
+  font-weight: 600;
+  margin-top: 1em;
+  margin-bottom: 0.45em;
+}
+.md-prose h1 { font-size: 1.2rem; }
+.md-prose h2 { font-size: 1.08rem; }
+.md-prose h3 { font-size: 0.98rem; }
+.md-prose p { margin: 0.45em 0; }
+.md-prose ul, .md-prose ol { margin: 0.45em 0; padding-left: 1.35em; }
+.md-prose ul { list-style: disc; }
+.md-prose ol { list-style: decimal; }
+.md-prose li { margin: 0.22em 0; }
+.md-prose strong { color: var(--ink-1); font-weight: 600; }
+.md-prose code {
+  background: rgba(14, 165, 233, 0.1);
+  border: 1px solid rgba(14, 165, 233, 0.22);
+  padding: 0.12em 0.42em;
+  border-radius: 6px;
+  font-size: 0.85em;
+  color: #0369a1;
+  overflow-wrap: anywhere;
+  word-break: break-all;
+}
+[data-theme="obsidian"] .md-prose code {
+  background: rgba(15, 23, 42, 0.85);
+  border-color: rgba(148, 163, 184, 0.2);
+  color: #67e8f9;
+}
+.md-prose pre {
+  background: rgba(15, 23, 42, 0.92);
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  border-radius: 14px;
+  padding: 0.85rem 1rem;
+  overflow-x: auto;
+  margin: 0.65em 0;
+  color: #e2e8f0;
+}
+.md-prose pre code {
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: #e2e8f0;
+}
+.md-prose blockquote {
+  border-left: 3px solid #38bdf8;
+  padding-left: 0.85rem;
+  margin: 0.6em 0;
+  color: var(--ink-2);
+}
+
+/* ===== Seamless Daylight Harmonizer for Arena / Notes / Studio sub-pages ===== */
+html:not([data-theme="obsidian"]) .light-adapt .text-white,
+html:not([data-theme="obsidian"]) .light-adapt .text-slate-100,
+html:not([data-theme="obsidian"]) .light-adapt .text-slate-200 {
+  color: #0f172a !important;
+}
+html:not([data-theme="obsidian"]) .light-adapt .text-slate-300 {
+  color: #334155 !important;
+}
+html:not([data-theme="obsidian"]) .light-adapt .text-slate-400,
+html:not([data-theme="obsidian"]) .light-adapt .text-slate-500 {
+  color: #64748b !important;
+}
+html:not([data-theme="obsidian"]) .light-adapt .text-cyan-100,
+html:not([data-theme="obsidian"]) .light-adapt .text-cyan-200,
+html:not([data-theme="obsidian"]) .light-adapt .text-cyan-300 {
+  color: #0284c7 !important;
+}
+html:not([data-theme="obsidian"]) .light-adapt .text-sky-100,
+html:not([data-theme="obsidian"]) .light-adapt .text-sky-200,
+html:not([data-theme="obsidian"]) .light-adapt .text-sky-300 {
+  color: #0369a1 !important;
+}
+html:not([data-theme="obsidian"]) .light-adapt .text-violet-100,
+html:not([data-theme="obsidian"]) .light-adapt .text-violet-200,
+html:not([data-theme="obsidian"]) .light-adapt .text-violet-300 {
+  color: #6d28d9 !important;
+}
+html:not([data-theme="obsidian"]) .light-adapt .text-fuchsia-100,
+html:not([data-theme="obsidian"]) .light-adapt .text-fuchsia-200,
+html:not([data-theme="obsidian"]) .light-adapt .text-fuchsia-300 {
+  color: #a21caf !important;
+}
+html:not([data-theme="obsidian"]) .light-adapt .text-amber-100,
+html:not([data-theme="obsidian"]) .light-adapt .text-amber-200,
+html:not([data-theme="obsidian"]) .light-adapt .text-amber-300 {
+  color: #92400e !important;
+}
+html:not([data-theme="obsidian"]) .light-adapt .text-emerald-100,
+html:not([data-theme="obsidian"]) .light-adapt .text-emerald-200,
+html:not([data-theme="obsidian"]) .light-adapt .text-emerald-300 {
+  color: #047857 !important;
+}
+html:not([data-theme="obsidian"]) .light-adapt .text-rose-100,
+html:not([data-theme="obsidian"]) .light-adapt .text-rose-200,
+html:not([data-theme="obsidian"]) .light-adapt .text-rose-300 {
+  color: #be123c !important;
+}
+html:not([data-theme="obsidian"]) .light-adapt button[class*="bg-cyan-500"],
+html:not([data-theme="obsidian"]) .light-adapt button[class*="bg-sky-500"],
+html:not([data-theme="obsidian"]) .light-adapt button[class*="bg-amber-500"],
+html:not([data-theme="obsidian"]) .light-adapt button[class*="bg-fuchsia-500"],
+html:not([data-theme="obsidian"]) .light-adapt button[class*="bg-emerald-500"],
+html:not([data-theme="obsidian"]) .light-adapt button[class*="from-cyan-"],
+html:not([data-theme="obsidian"]) .light-adapt button[class*="from-sky-"],
+html:not([data-theme="obsidian"]) .light-adapt button[class*="from-amber-"],
+html:not([data-theme="obsidian"]) .light-adapt button[class*="from-fuchsia-"],
+html:not([data-theme="obsidian"]) .light-adapt button[class*="from-violet-"] {
+  color: #ffffff !important;
+}
+html:not([data-theme="obsidian"]) .light-adapt button[class*="bg-cyan-500/"],
+html:not([data-theme="obsidian"]) .light-adapt button[class*="bg-sky-500/"],
+html:not([data-theme="obsidian"]) .light-adapt button[class*="bg-amber-500/"],
+html:not([data-theme="obsidian"]) .light-adapt button[class*="bg-fuchsia-500/"],
+html:not([data-theme="obsidian"]) .light-adapt button[class*="bg-emerald-500/"],
+html:not([data-theme="obsidian"]) .light-adapt button[class*="bg-violet-500/"] {
+  color: #0f172a !important;
+}
+html:not([data-theme="obsidian"]) .light-adapt [class*="bg-slate-950"],
+html:not([data-theme="obsidian"]) .light-adapt [class*="bg-slate-900"],
+html:not([data-theme="obsidian"]) .light-adapt [class*="bg-[#0"] {
+  background-color: rgba(255, 255, 255, 0.8) !important;
+  border-color: rgba(15, 23, 42, 0.09) !important;
+}
+html:not([data-theme="obsidian"]) .light-adapt [class*="bg-white/[0.0"] {
+  background-color: rgba(255, 255, 255, 0.62) !important;
+  border-color: rgba(15, 23, 42, 0.08) !important;
+}
+html:not([data-theme="obsidian"]) .light-adapt [class*="hover:bg-white/[0."]:hover {
+  background-color: rgba(255, 255, 255, 0.94) !important;
+}
+html:not([data-theme="obsidian"]) .light-adapt [class*="border-white/"] {
+  border-color: rgba(15, 23, 42, 0.09) !important;
+}
+html:not([data-theme="obsidian"]) .light-adapt input,
+html:not([data-theme="obsidian"]) .light-adapt textarea,
+html:not([data-theme="obsidian"]) .light-adapt select {
+  background-color: rgba(255, 255, 255, 0.9) !important;
+  color: #0f172a !important;
+  border-color: rgba(15, 23, 42, 0.12) !important;
+}
+html:not([data-theme="obsidian"]) .light-adapt input::placeholder,
+html:not([data-theme="obsidian"]) .light-adapt textarea::placeholder {
+  color: #94a3b8 !important;
+}
+html:not([data-theme="obsidian"]) .light-adapt video {
+  background-color: #0f172a !important;
+}
